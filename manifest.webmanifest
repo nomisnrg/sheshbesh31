@@ -1,0 +1,17 @@
+{
+  "name": "ThirtyOne שש-בש",
+  "short_name": "31 שש-בש",
+  "description": "וריאנט שש-בש עתיק ללא אכילות",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E6EAE5",
+  "theme_color": "#2D6A4C",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
