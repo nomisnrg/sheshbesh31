@@ -73,7 +73,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hl);outline-offset:
 .small{font-size:15px;color:var(--muted);text-align:center}
 .rules{display:flex;flex-direction:column;gap:10px}.rules .fig svg{max-height:190px}.rules .fig[data-fig="dir"] svg{max-height:none;max-width:460px}
 footer{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;color:var(--muted);font-size:15px;padding-bottom:32px}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}footer a,footer nav b{color:var(--ink);padding:6px 0}
+footer .stat{font-size:12px;line-height:1.5;text-wrap:balance}footer .stat a{padding:0}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(7px,2.6vw,16px);font-size:clamp(13px,3.6vw,15px)}footer a,footer nav b{color:var(--ink);padding:6px 0}
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}foote
 <section class="card"><h2>About</h2><p>Developed by Assaf Nomis. The opponents were built especially for this game: a rules-and-strategy engine and, at the Hard level, a neural network.</p>
 <a class="go" href="/app.html?lang=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>Open the game</span></a></section>
 </main>
-<footer><nav aria-label="Language"><a href="/he/" hreflang="he" lang="he">עברית</a> <b lang="en" aria-current="page">English</b> <a href="/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/es/" hreflang="es" lang="es">Español</a></nav><span>Developed by Assaf Nomis</span></footer>
+<footer><nav aria-label="Language"><a href="/he/" hreflang="he" lang="he">עברית</a> <b lang="en" aria-current="page">English</b> <a href="/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/es/" hreflang="es" lang="es">Español</a></nav><span>Developed by Assaf Nomis</span><span class="stat">This site measures visits, game results and clicks, with <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>. Your moves are not sent.</span></footer>
 <script>
 (() => { const R = document.documentElement, keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const show = () => { for (const b of document.querySelectorAll(".theme button")) b.setAttribute("aria-pressed", String(b.dataset.t === R.dataset.theme)); };
@@ -118,5 +119,6 @@ const s = document.getElementById("lang"); s.addEventListener("change", () => { 
 for (const a of document.querySelectorAll("footer nav a")) a.addEventListener("click", () => keep("ts31lang", a.hreflang));
 addEventListener("pageshow", () => { s.value = R.lang; }); show(); })();
 </script>
+<script defer src="/ga.js"></script>
 </body>
 </html>

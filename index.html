@@ -27,7 +27,8 @@
 (() => { const L = ["he", "en", "ar", "ru", "fr", "es"], ok = l => { l = String(l || "").toLowerCase().split("-")[0]; if (l === "iw") l = "he"; return L.includes(l) ? l : ""; };
 let l = ""; try { l = ok(localStorage.getItem("ts31lang")); } catch (e) {}
 if (!l) for (const x of navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) if (l = ok(x)) break;
-location.replace("/" + (l || "en") + "/"); })();
+try { if (document.referrer && new URL(document.referrer).host !== location.host) sessionStorage.setItem("ts31ref", document.referrer); } catch (e) {}
+location.replace("/" + (l || "en") + "/" + location.search + location.hash); })();
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
